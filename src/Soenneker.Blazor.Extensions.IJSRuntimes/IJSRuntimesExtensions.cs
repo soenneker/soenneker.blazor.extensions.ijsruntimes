@@ -64,7 +64,17 @@ public static class IJSRuntimesExtensions
         JsonTypeInfo<T> jsonTypeInfo, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        JsonElement result = await runtime.InvokeWithContextAsync<JsonElement>(identifier, args).NoSync();
+        ArgumentNullException.ThrowIfNull(runtime);
+        JsonElement result;
+        try
+        {
+            result = await runtime.InvokeAsync<JsonElement>(identifier, args).NoSync();
+        }
+        catch (JSException exception)
+        {
+            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
+        }
+
         return result.Deserialize(jsonTypeInfo);
     }
     /// <summary>
@@ -111,7 +121,17 @@ public static class IJSRuntimesExtensions
         JsonTypeInfo<T> jsonTypeInfo, CancellationToken cancellationToken, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        JsonElement result = await runtime.InvokeWithContextAsync<JsonElement>(identifier, cancellationToken, args).NoSync();
+        ArgumentNullException.ThrowIfNull(runtime);
+        JsonElement result;
+        try
+        {
+            result = await runtime.InvokeAsync<JsonElement>(identifier, cancellationToken, args).NoSync();
+        }
+        catch (JSException exception)
+        {
+            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
+        }
+
         return result.Deserialize(jsonTypeInfo);
     }
     /// <summary>
@@ -158,7 +178,17 @@ public static class IJSRuntimesExtensions
         JsonTypeInfo<T> jsonTypeInfo, TimeSpan timeout, params object?[]? args)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
-        JsonElement result = await runtime.InvokeWithContextAsync<JsonElement>(identifier, timeout, args).NoSync();
+        ArgumentNullException.ThrowIfNull(runtime);
+        JsonElement result;
+        try
+        {
+            result = await runtime.InvokeAsync<JsonElement>(identifier, timeout, args).NoSync();
+        }
+        catch (JSException exception)
+        {
+            throw new JSException($"JavaScript operation '{identifier}' failed: {exception.Message}", exception);
+        }
+
         return result.Deserialize(jsonTypeInfo);
     }
 }
